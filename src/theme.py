@@ -242,6 +242,24 @@ input, textarea, [data-baseweb="input"] > div, [data-baseweb="select"] > div, [d
     border-color: var(--border-strong) !important;
     border-radius: var(--radius-sm) !important;
 }}
+input::placeholder, textarea::placeholder {{
+    color: var(--text-muted) !important;
+    opacity: 0.78 !important;
+}}
+[data-baseweb="input"] button,
+[data-testid="stTextInput"] button,
+[data-testid="stNumberInput"] button {{
+    background-color: transparent !important;
+    color: var(--text-muted) !important;
+    border: none !important;
+    min-height: auto !important;
+}}
+[data-baseweb="input"] button:hover,
+[data-testid="stTextInput"] button:hover,
+[data-testid="stNumberInput"] button:hover {{
+    color: var(--text) !important;
+    background-color: var(--surface-muted) !important;
+}}
 [data-baseweb="popover"], ul[role="listbox"], li[role="option"] {{
     background-color: var(--surface) !important;
     color: var(--text) !important;
@@ -292,13 +310,71 @@ li[role="option"]:hover {{
 [data-testid="stTabs"] button[aria-selected="true"] {{
     color: var(--primary) !important;
 }}
+[data-testid="stProgress"] > div > div {{
+    background-color: var(--surface-muted) !important;
+    border-radius: 999px !important;
+}}
 [data-testid="stProgress"] > div > div > div {{
     background-color: var(--primary-btn) !important;
+    border-radius: 999px !important;
 }}
 
-/* Alerts */
-[data-testid="stAlert"] {{
+/* Alerts (st.info / st.warning / st.success / st.error) */
+[data-testid="stAlert"],
+[data-testid="stAlertContainer"],
+[data-testid="stAlert"] > div,
+div[role="alert"] {{
+    background-color: var(--surface-muted) !important;
+    border: 1px solid var(--primary-border) !important;
     border-radius: var(--radius-md) !important;
+    color: var(--text) !important;
+}}
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span,
+[data-testid="stAlert"] strong,
+[data-testid="stAlert"] div,
+[data-testid="stAlert"] li,
+[data-testid="stAlert"] svg,
+[data-testid="stAlertContainer"] p,
+[data-testid="stAlertContainer"] span,
+[data-testid="stAlertContainer"] strong,
+[data-testid="stAlertContainer"] div,
+[data-testid="stAlertContainer"] svg,
+div[role="alert"] p,
+div[role="alert"] span,
+div[role="alert"] strong,
+div[role="alert"] svg {{
+    color: var(--text) !important;
+    fill: currentColor;
+}}
+[data-testid="stAlert"] [data-testid="stAlertContentInfo"] {{
+    border-left: 3px solid var(--primary) !important;
+    padding-left: 0.65rem;
+}}
+[data-testid="stAlert"] [data-testid="stAlertContentWarning"] {{
+    border-left: 3px solid var(--accent) !important;
+    padding-left: 0.65rem;
+}}
+[data-testid="stAlert"] [data-testid="stAlertContentSuccess"] {{
+    border-left: 3px solid var(--ok) !important;
+    padding-left: 0.65rem;
+}}
+[data-testid="stAlert"] [data-testid="stAlertContentError"] {{
+    border-left: 3px solid var(--bad) !important;
+    padding-left: 0.65rem;
+}}
+
+/* File uploader & toast */
+[data-testid="stFileUploaderDropzone"] {{
+    background-color: var(--surface-muted) !important;
+    border: 1px dashed var(--border-strong) !important;
+    border-radius: var(--radius-md) !important;
+    color: var(--text) !important;
+}}
+[data-testid="stToast"] {{
+    background-color: var(--surface-muted) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border-strong) !important;
 }}
 
 /* Custom Swiss-style components */
