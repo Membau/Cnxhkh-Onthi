@@ -24,6 +24,7 @@ def init_session_state() -> None:
         "last_sync_err": None,
         "nav_page": "Tổng quan",
         "pending_nav": None,
+        "dark_mode": False,
     }
     for key, val in defaults.items():
         if key not in st.session_state:

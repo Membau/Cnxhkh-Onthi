@@ -203,6 +203,207 @@ CUSTOM_CSS = """
 </style>
 """
 
+DARK_MODE_CSS = """
+<style>
+:root {
+    color-scheme: dark;
+    --secondary-background-color: #1E293B;
+}
+html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+    background-color: #0F172A !important;
+    color: #E2E8F0 !important;
+}
+[data-testid="stHeader"] {
+    background-color: rgba(15, 23, 42, 0.9) !important;
+}
+[data-testid="stSidebar"], [data-testid="stSidebar"] > div:first-child {
+    background-color: #111827 !important;
+    color: #E2E8F0 !important;
+    border-right: 1px solid rgba(148, 163, 184, 0.18) !important;
+}
+h1, h2, h3, h4, h5, h6, strong, b, label {
+    color: #F8FAFC !important;
+}
+p, span, li, div[data-testid="stCaptionContainer"], .stCaption {
+    color: #E2E8F0;
+}
+[data-testid="stCaptionContainer"], .stCaption {
+    color: #94A3B8 !important;
+}
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: #1E293B !important;
+    border-color: rgba(148, 163, 184, 0.25) !important;
+    border-radius: 12px;
+}
+[data-testid="stExpander"] details, [data-testid="stExpander"] > details > summary {
+    background-color: #1E293B !important;
+    border-color: rgba(148, 163, 184, 0.25) !important;
+    color: #F8FAFC !important;
+}
+[data-testid="stExpander"] details > div {
+    background-color: #1E293B !important;
+}
+button[kind="secondary"], [data-testid="baseButton-secondary"], .stDownloadButton > button {
+    background-color: #1E293B !important;
+    color: #F1F5F9 !important;
+    border: 1px solid rgba(148, 163, 184, 0.35) !important;
+}
+button[kind="secondary"]:hover, [data-testid="baseButton-secondary"]:hover, .stDownloadButton > button:hover {
+    background-color: #334155 !important;
+    border-color: #60A5FA !important;
+    color: #FFFFFF !important;
+}
+button[kind="primary"], [data-testid="baseButton-primary"] {
+    background-color: #2563EB !important;
+    color: #FFFFFF !important;
+    border-color: #3B82F6 !important;
+}
+input, textarea, [data-baseweb="input"] > div, [data-baseweb="select"] > div, [data-baseweb="base-input"] {
+    background-color: #1E293B !important;
+    color: #F8FAFC !important;
+    border-color: rgba(148, 163, 184, 0.35) !important;
+}
+[data-baseweb="popover"], ul[role="listbox"], li[role="option"] {
+    background-color: #1E293B !important;
+    color: #F1F5F9 !important;
+}
+li[role="option"]:hover {
+    background-color: #334155 !important;
+}
+[data-testid="stTable"] table, .stTable table, table {
+    background-color: #1E293B !important;
+    color: #E2E8F0 !important;
+}
+[data-testid="stTable"] th, table th {
+    background-color: #0F172A !important;
+    color: #F8FAFC !important;
+    border-color: rgba(148, 163, 184, 0.25) !important;
+}
+[data-testid="stTable"] td, table td {
+    border-color: rgba(148, 163, 184, 0.2) !important;
+    color: #E2E8F0 !important;
+}
+[data-testid="stMetric"] {
+    background-color: #1E293B !important;
+    border: 1px solid rgba(148, 163, 184, 0.25) !important;
+    border-radius: 12px;
+    padding: 0.7rem 0.9rem;
+}
+[data-testid="stMetricValue"], [data-testid="stMetricLabel"] {
+    color: #F8FAFC !important;
+}
+[data-testid="stTabs"] button {
+    color: #CBD5E1 !important;
+}
+[data-testid="stTabs"] button[aria-selected="true"] {
+    color: #60A5FA !important;
+}
+hr {
+    border-color: rgba(148, 163, 184, 0.22) !important;
+}
+.cnxh-hero {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.22), rgba(14, 165, 233, 0.08)) !important;
+    border-color: rgba(96, 165, 250, 0.35) !important;
+}
+.cnxh-hero-course {
+    color: #60A5FA !important;
+}
+.cnxh-hero-title {
+    color: #F8FAFC !important;
+}
+.cnxh-hero-sub {
+    color: #CBD5E1 !important;
+}
+.cnxh-metric {
+    background: #1E293B !important;
+    border-color: rgba(148, 163, 184, 0.25) !important;
+}
+.cnxh-metric-label {
+    color: #94A3B8 !important;
+}
+.cnxh-metric-val {
+    color: #F8FAFC !important;
+}
+.cnxh-metric-sub {
+    color: #94A3B8 !important;
+}
+.cnxh-badge-ch {
+    background: rgba(59, 130, 246, 0.22) !important;
+    color: #93C5FD !important;
+}
+.cnxh-badge-lms {
+    background: rgba(34, 197, 94, 0.2) !important;
+    color: #86EFAC !important;
+}
+.cnxh-badge-exam {
+    background: rgba(245, 158, 11, 0.2) !important;
+    color: #FCD34D !important;
+}
+.cnxh-badge-vd {
+    background: rgba(168, 85, 247, 0.22) !important;
+    color: #D8B4FE !important;
+}
+.cnxh-badge-cdr {
+    background: rgba(56, 189, 248, 0.2) !important;
+    color: #7DD3FC !important;
+}
+.cnxh-badge-warn {
+    background: rgba(248, 113, 113, 0.2) !important;
+    color: #FCA5A5 !important;
+}
+.cnxh-badge-soft {
+    background: rgba(148, 163, 184, 0.2) !important;
+    color: #CBD5E1 !important;
+}
+.cnxh-qtext {
+    color: #F8FAFC !important;
+}
+.cnxh-opt-ok {
+    background: rgba(34, 197, 94, 0.2) !important;
+    border-color: rgba(74, 222, 128, 0.6) !important;
+    color: #DCFCE7 !important;
+}
+.cnxh-opt-bad {
+    background: rgba(239, 68, 68, 0.2) !important;
+    border-color: rgba(248, 113, 113, 0.6) !important;
+    color: #FEE2E2 !important;
+}
+.cnxh-opt-dim {
+    background: #1E293B !important;
+    border-color: rgba(148, 163, 184, 0.25) !important;
+    color: #CBD5E1 !important;
+}
+.cnxh-exp-ok {
+    background: rgba(34, 197, 94, 0.14) !important;
+    border-left-color: #4ADE80 !important;
+    color: #E2E8F0 !important;
+}
+.cnxh-exp-bad {
+    background: rgba(239, 68, 68, 0.14) !important;
+    border-left-color: #F87171 !important;
+    color: #E2E8F0 !important;
+}
+.cnxh-exp-ref {
+    color: #94A3B8 !important;
+}
+.cnxh-emph {
+    background: rgba(59, 130, 246, 0.14) !important;
+    border-left-color: #60A5FA !important;
+    color: #E2E8F0 !important;
+}
+.cnxh-timer {
+    background: rgba(59, 130, 246, 0.2) !important;
+    border-color: rgba(96, 165, 250, 0.5) !important;
+    color: #93C5FD !important;
+}
+.cnxh-timer-low {
+    background: rgba(239, 68, 68, 0.22) !important;
+    border-color: rgba(248, 113, 113, 0.6) !important;
+    color: #FCA5A5 !important;
+}
+</style>
+"""
+
 
 def _fmt_sync_time(ts: float | None) -> str:
     if not ts:
@@ -224,6 +425,7 @@ def _render_sidebar(data: dict[str, Any]) -> str:
     with st.sidebar:
         st.markdown("## Ôn thi CNXHKH")
         st.caption(f"{data['meta'].get('course', 'SP1035')} · {len(data.get('qs', []))} câu hỏi")
+        st.toggle("🌙 Chế độ tối (Night mode)", key="dark_mode")
 
         selected = st.radio(
             "Điều hướng",
@@ -357,6 +559,9 @@ def main() -> None:
         st.stop()
 
     page = _render_sidebar(data)
+
+    if st.session_state.get("dark_mode"):
+        st.markdown(DARK_MODE_CSS, unsafe_allow_html=True)
 
     if page == "Tổng quan":
         render_home(data)
