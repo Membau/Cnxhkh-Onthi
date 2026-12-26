@@ -17,6 +17,7 @@ from src.data_loader import (
 )
 from src.progress import record_answer, toggle_bookmark, toggle_mastered
 from src.sync import get_prog, mark_dirty
+from src.theme import svg_icon
 
 
 def render_question_runner(
@@ -116,8 +117,9 @@ def render_question_runner(
         with meta_bm:
             is_bm = qid in bm_set
             if st.button(
-                "★ Đã lưu" if is_bm else "☆ Đánh dấu",
+                "Đã lưu" if is_bm else "Đánh dấu",
                 key=f"{run_key}_bm_{cur}_{qid}",
+                type="primary" if is_bm else "secondary",
                 use_container_width=True,
             ):
                 toggle_bookmark(prog, qid)
@@ -126,7 +128,7 @@ def render_question_runner(
         with meta_ma:
             is_ma = qid in mast_set
             if st.button(
-                "✓ Đã thuộc" if is_ma else "○ Đánh dấu thuộc",
+                "Đã thuộc" if is_ma else "Đánh dấu thuộc",
                 key=f"{run_key}_ma_{cur}_{qid}",
                 use_container_width=True,
             ):
@@ -158,15 +160,15 @@ def render_question_runner(
                 opt_text = html.escape(opts[orig_i])
                 if orig_i == correct_idx:
                     cls = "cnxh-opt cnxh-opt-ok"
-                    mark = "✓ "
+                    mark_html = svg_icon("check", 15) + " "
                 elif orig_i == chosen_idx:
                     cls = "cnxh-opt cnxh-opt-bad"
-                    mark = "✗ "
+                    mark_html = svg_icon("x", 15) + " "
                 else:
                     cls = "cnxh-opt cnxh-opt-dim"
-                    mark = ""
+                    mark_html = ""
                 st.markdown(
-                    f'<div class="{cls}"><b>{mark}{letter}.</b> {opt_text}</div>',
+                    f'<div class="{cls}"><span><b>{mark_html}{letter}.</b> {opt_text}</span></div>',
                     unsafe_allow_html=True,
                 )
 
@@ -185,15 +187,16 @@ def render_question_runner(
                 else:
                     head += f" (Chuỗi đúng {new_streak}/2)"
 
+            head_icon = svg_icon("check", 16) if was_ok else svg_icon("x", 16)
             exp_text = html.escape(q.get("e") or "Chưa có lời giải chi tiết cho câu này.")
             ref_html = (
-                f'<div class="cnxh-exp-ref">Nguồn: {html.escape(q["r"])}</div>'
+                f'<div class="cnxh-exp-ref">{svg_icon("book", 13)} <span>Nguồn: {html.escape(q["r"])}</span></div>'
                 if q.get("r")
                 else ""
             )
             st.markdown(
                 f'<div class="cnxh-exp {exp_cls}">'
-                f'<div class="cnxh-exp-head">{html.escape(head)}</div>'
+                f'<div class="cnxh-exp-head">{head_icon}<span>{html.escape(head)}</span></div>'
                 f"<div>{exp_text}</div>"
                 f"{ref_html}"
                 f"</div>",

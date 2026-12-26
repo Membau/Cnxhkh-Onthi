@@ -105,8 +105,9 @@ def render_search(data: dict[str, Any]) -> None:
             with c_r:
                 is_bm = qid in bm_set
                 if st.button(
-                    "★ Đã lưu" if is_bm else "☆ Đánh dấu",
+                    "Đã lưu" if is_bm else "Đánh dấu",
                     key=f"srch_bm_{qid}",
+                    type="primary" if is_bm else "secondary",
                     use_container_width=True,
                 ):
                     toggle_bookmark(prog, qid)

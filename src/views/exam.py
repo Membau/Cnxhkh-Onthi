@@ -12,6 +12,7 @@ import streamlit as st
 from src.data_loader import LETTERS, format_tags_html, get_core_questions, option_order
 from src.progress import add_exam_history, record_answer
 from src.sync import get_prog, mark_dirty
+from src.theme import svg_icon
 
 
 def _fmt_mmss(seconds: float) -> str:
@@ -180,7 +181,7 @@ def _render_active_exam(data: dict[str, Any], state: dict[str, Any]) -> None:
     with h2:
         warn_cls = "cnxh-timer-low" if remaining < 300 else "cnxh-timer"
         st.markdown(
-            f'<div class="{warn_cls}">⏱ Còn lại: {_fmt_mmss(remaining)}</div>',
+            f'<div class="{warn_cls}">{svg_icon("clock", 15)}<span>Còn lại: {_fmt_mmss(remaining)}</span></div>',
             unsafe_allow_html=True,
         )
     with h3:
@@ -361,14 +362,14 @@ def _render_result(data: dict[str, Any], state: dict[str, Any]) -> None:
                 letter = LETTERS[di] if di < len(LETTERS) else str(di + 1)
                 if oi == q["a"]:
                     cls = "cnxh-opt cnxh-opt-ok"
-                    mark = "✓ "
+                    mark_html = svg_icon("check", 14) + " "
                 elif oi == chosen:
                     cls = "cnxh-opt cnxh-opt-bad"
-                    mark = "✗ "
+                    mark_html = svg_icon("x", 14) + " "
                 else:
                     cls = "cnxh-opt cnxh-opt-dim"
-                    mark = ""
-                st.markdown(f'<div class="{cls}"><b>{mark}{letter}.</b> {html.escape(opts[oi])}</div>', unsafe_allow_html=True)
+                    mark_html = ""
+                st.markdown(f'<div class="{cls}"><span><b>{mark_html}{letter}.</b> {html.escape(opts[oi])}</span></div>', unsafe_allow_html=True)
             if q.get("e"):
                 st.info(q["e"])
             if q.get("r"):

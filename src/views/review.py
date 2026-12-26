@@ -107,7 +107,7 @@ def render_review(data: dict[str, Any]) -> None:
                 on_exit_label="Quay lại danh sách",
             )
         elif not bm_ids:
-            st.info("Chưa có câu hỏi nào được đánh dấu sao. Bấm nút **☆ Đánh dấu** khi luyện tập hoặc tra cứu.")
+            st.info("Chưa có câu hỏi nào được đánh dấu. Bấm nút **Đánh dấu** khi luyện tập hoặc tra cứu.")
         else:
             if st.button(
                 f"Bắt đầu ôn {len(bm_ids)} câu đã đánh dấu",

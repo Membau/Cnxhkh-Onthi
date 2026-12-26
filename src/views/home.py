@@ -9,6 +9,7 @@ import streamlit as st
 from src.data_loader import get_core_questions, level_badge
 from src.progress import empty_progress, today_key
 from src.sync import get_prog, mark_dirty, navigate_to
+from src.theme import svg_icon
 
 
 def _render_metric_card(label: str, value: str, sub: str = "") -> str:
@@ -49,7 +50,7 @@ def render_home(data: dict[str, Any]) -> None:
     st.markdown(
         f"""
         <div class="cnxh-hero">
-            <div class="cnxh-hero-course">{html.escape(meta.get('course', 'SP1035'))} · {html.escape(meta.get('title', 'Chủ nghĩa xã hội khoa học'))}</div>
+            <div class="cnxh-hero-course">{svg_icon("book", 13)} {html.escape(meta.get('course', 'SP1035'))} · {html.escape(meta.get('title', 'Chủ nghĩa xã hội khoa học'))}</div>
             <h1 class="cnxh-hero-title">Tổng quan tiến độ ôn thi</h1>
             <p class="cnxh-hero-sub">{html.escape(meta.get('examNote', ''))}</p>
         </div>
@@ -92,38 +93,38 @@ def render_home(data: dict[str, Any]) -> None:
 
     st.divider()
 
-    # Progress by chapter
+    # Progress by chapter (2-column Swiss grid)
     st.subheader("Tiến độ theo từng chương")
     ordered_chapters = [c for c in chapters if c["id"] > 0] + [c for c in chapters if c["id"] == 0]
-    for ch in ordered_chapters:
-        ch_id = ch["id"]
-        ch_qs = [q for q in qs if q.get("ch") == ch_id]
-        n_total = len(ch_qs)
-        n_done = sum(1 for q in ch_qs if q["id"] in st_map)
-        n_mast = sum(1 for q in ch_qs if q["id"] in mast_set)
-        n_wrong = sum(1 for q in ch_qs if q["id"] in wrong_set)
-        ch_att = sum(int(st_map[q["id"]][0]) for q in ch_qs if q["id"] in st_map)
-        ch_ok = sum(int(st_map[q["id"]][1]) for q in ch_qs if q["id"] in st_map)
-        ch_acc = f"{ch_ok / ch_att * 100:.0f}%" if ch_att else "—"
-        ratio = (n_done / n_total) if n_total else 0.0
+    for row_start in range(0, len(ordered_chapters), 2):
+        row_cols = st.columns(2)
+        for col, ch in zip(row_cols, ordered_chapters[row_start : row_start + 2]):
+            ch_id = ch["id"]
+            ch_qs = [q for q in qs if q.get("ch") == ch_id]
+            n_total = len(ch_qs)
+            n_done = sum(1 for q in ch_qs if q["id"] in st_map)
+            n_mast = sum(1 for q in ch_qs if q["id"] in mast_set)
+            n_wrong = sum(1 for q in ch_qs if q["id"] in wrong_set)
+            ch_att = sum(int(st_map[q["id"]][0]) for q in ch_qs if q["id"] in st_map)
+            ch_ok = sum(int(st_map[q["id"]][1]) for q in ch_qs if q["id"] in st_map)
+            ch_acc = f"{ch_ok / ch_att * 100:.0f}%" if ch_att else "—"
+            ratio = (n_done / n_total) if n_total else 0.0
+            meta_txt = level_badge(ch.get("lv", 0))
+            if ch_id > 0:
+                meta_txt += f" · {ch.get('lt', 0)}h LT / {ch.get('th', 0)}h TH / {ch.get('btl', 0)}h BTL"
 
-        with st.container(border=True):
-            top_l, top_r = st.columns([3, 1.4])
-            with top_l:
-                st.markdown(f"**{ch['name']}**")
-                meta_txt = f"{level_badge(ch.get('lv', 0))}"
-                if ch_id > 0:
-                    meta_txt += f" · {ch.get('lt', 0)}h LT / {ch.get('th', 0)}h TH / {ch.get('btl', 0)}h BTL"
-                st.caption(meta_txt)
-            with top_r:
-                st.markdown(
-                    f"<div style='text-align:right;font-size:0.88rem;'>"
-                    f"<b>{n_done}/{n_total}</b> câu · Chính xác: <b>{ch_acc}</b><br>"
-                    f"<span style='opacity:0.78;'>{n_mast} thuộc · {n_wrong} đang sai</span>"
-                    f"</div>",
-                    unsafe_allow_html=True,
-                )
-            st.progress(ratio)
+            with col:
+                with st.container(border=True):
+                    st.markdown(f"**{ch['name']}**")
+                    st.caption(meta_txt)
+                    st.markdown(
+                        f'<div style="display:flex;justify-content:space-between;align-items:baseline;font-size:0.86rem;margin:0.25rem 0 0.35rem 0;">'
+                        f'<span class="cnxh-mono"><b>{n_done}/{n_total}</b> câu · Chính xác <b>{ch_acc}</b></span>'
+                        f'<span style="color:var(--text-muted);font-size:0.8rem;">{n_mast} thuộc · {n_wrong} sai</span>'
+                        f"</div>",
+                        unsafe_allow_html=True,
+                    )
+                    st.progress(ratio)
 
     # Exam history
     hist = prog.get("hist") or []
