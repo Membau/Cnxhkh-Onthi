@@ -186,10 +186,24 @@ hr {{
     border-radius: var(--radius-md) !important;
     overflow: hidden;
 }}
-[data-testid="stExpander"] summary {{
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] details > summary {{
+    background-color: var(--surface-muted) !important;
     color: var(--text) !important;
     font-weight: 600;
     cursor: pointer;
+    transition: background-color 180ms ease-out;
+}}
+[data-testid="stExpander"] summary:hover,
+[data-testid="stExpander"] details > summary:hover {{
+    background-color: var(--surface-hover) !important;
+}}
+[data-testid="stExpander"] summary p,
+[data-testid="stExpander"] summary span,
+[data-testid="stExpander"] summary div,
+[data-testid="stExpander"] summary svg {{
+    color: var(--text) !important;
+    fill: currentColor;
 }}
 [data-testid="stExpander"] details > div {{
     background-color: var(--surface) !important;
@@ -236,11 +250,30 @@ button:disabled {{
 }}
 
 /* Inputs, selects & popovers */
-input, textarea, [data-baseweb="input"] > div, [data-baseweb="select"] > div, [data-baseweb="base-input"] {{
+input, textarea,
+[data-baseweb="input"] > div,
+[data-baseweb="select"],
+[data-baseweb="select"] > div,
+[data-baseweb="select"] > div > div,
+[data-baseweb="base-input"] {{
     background-color: var(--surface) !important;
     color: var(--text) !important;
     border-color: var(--border-strong) !important;
     border-radius: var(--radius-sm) !important;
+}}
+[data-baseweb="select"] svg {{
+    color: var(--text-muted) !important;
+    fill: currentColor !important;
+}}
+[data-baseweb="tag"] {{
+    background-color: var(--primary-soft) !important;
+    color: var(--primary) !important;
+    border: 1px solid var(--primary-border) !important;
+}}
+[data-baseweb="tag"] span,
+[data-baseweb="tag"] svg {{
+    color: var(--primary) !important;
+    fill: currentColor !important;
 }}
 input::placeholder, textarea::placeholder {{
     color: var(--text-muted) !important;
