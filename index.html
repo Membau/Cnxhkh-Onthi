@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ôn thi CNXHKH · SP1035</title>
+  <meta name="description" content="Hệ thống ôn thi trắc nghiệm môn Chủ nghĩa xã hội khoa học (SP1035) đủ 7 chương theo giáo trình HK203, bảng CĐR trọng tâm SP1035, đề thi HK211, đề cuối kì 202, quiz BK-LMS và bộ vận dụng.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" data-r="home" aria-label="Về trang Tổng quan">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            <path d="M8 7h6"/>
+            <path d="M8 11h8"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Ôn thi CNXHKH</strong>
+          <small>SP1035 · Học kì cuối</small>
+        </span>
+      </a>
+
+      <nav class="nav-top" id="ntop" aria-label="Điều hướng chính"></nav>
+
+      <div class="header-actions">
+        <a class="icon-btn mobile-only" href="#search" data-r="search" aria-label="Tra cứu câu hỏi" title="Tra cứu câu hỏi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
+        </a>
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện sáng/tối">
+          <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bot" id="nbot" aria-label="Điều hướng di động"></nav>
+
+  <main id="main-content" class="wrap main-content">
+    <section class="view" id="v-home" aria-label="Tổng quan tiến độ"></section>
+    <section class="view" id="v-practice" aria-label="Luyện tập trắc nghiệm"></section>
+    <section class="view" id="v-wrong" aria-label="Ôn lại câu sai và đánh dấu"></section>
+    <section class="view" id="v-exam" aria-label="Thi thử SP1035"></section>
+    <section class="view" id="v-theory" aria-label="Lý thuyết và đề cương"></section>
+    <section class="view" id="v-search" aria-label="Tra cứu ngân hàng câu hỏi"></section>
+    <p id="loading" class="loading-msg">Đang tải ngân hàng câu hỏi CNXHKH…</p>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="dlg" aria-labelledby="dlgT">
+    <h3 id="dlgT"></h3>
+    <p id="dlgB"></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn" id="dlgN">Hủy</button>
+      <button type="button" class="btn btn-primary" id="dlgY">Đồng ý</button>
+    </div>
+  </dialog>
+
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
