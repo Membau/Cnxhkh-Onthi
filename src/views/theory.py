@@ -26,10 +26,11 @@ def render_theory(data: dict[str, Any]) -> None:
     if yt_url:
         st.markdown(f"[Mở playlist video bài giảng CNXHKH trên YouTube]({yt_url})")
 
+    total_cdr = sum(len(c.get("items", [])) for c in cdr)
     t_sum, t_cdr, t_cmp, t_ess, t_fact = st.tabs(
         [
             f"Tóm tắt ({len(secs)} mục)",
-            "Checklist CĐR (39 mục)",
+            f"Checklist CĐR ({total_cdr} mục)",
             f"Bảng so sánh ({len(compares)})",
             f"Dàn ý tự luận ({len(essays)})",
             f"Mốc năm & bẫy ({len(facts)})",

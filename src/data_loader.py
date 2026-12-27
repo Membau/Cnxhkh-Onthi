@@ -53,6 +53,7 @@ STATUS_OPTIONS: dict[str, str] = {
     "weak": "Từng làm sai",
 }
 
+_SLIDE_DATA_PATH = Path(__file__).resolve().parent.parent / "data_slide.json"
 _DATA_PATH = Path(__file__).resolve().parent.parent / "data.js"
 
 
@@ -67,10 +68,15 @@ def parse_data_js(raw: str) -> dict[str, Any]:
 
 @st.cache_data(show_spinner=False)
 def load_data(path: str | None = None) -> dict[str, Any]:
-    """Read and cache the question bank and theory data directly from data.js."""
-    target = Path(path) if path else _DATA_PATH
-    raw = target.read_text(encoding="utf-8")
-    data = parse_data_js(raw)
+    """Read and cache question bank and theory data (prefers slide-filtered data_slide.json)."""
+    if path is not None:
+        target = Path(path)
+        raw = target.read_text(encoding="utf-8")
+        data = json.loads(raw) if target.suffix.lower() == ".json" else parse_data_js(raw)
+    elif _SLIDE_DATA_PATH.exists():
+        data = json.loads(_SLIDE_DATA_PATH.read_text(encoding="utf-8"))
+    else:
+        data = parse_data_js(_DATA_PATH.read_text(encoding="utf-8"))
 
     # Precompute quick lookup indexes (copy-safe plain dicts/lists for caching)
     by_id: dict[str, dict[str, Any]] = {}

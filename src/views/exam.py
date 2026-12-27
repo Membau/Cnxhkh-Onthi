@@ -109,7 +109,7 @@ def _render_lobby(data: dict[str, Any]) -> None:
     )
 
     # Preset exam cards (2 columns)
-    st.subheader("7 đề thi thử có sẵn")
+    st.subheader(f"{len(exams)} đề thi thử có sẵn")
     for row_start in range(0, len(exams), 2):
         cols = st.columns(2)
         for col, ex in zip(cols, exams[row_start : row_start + 2]):
