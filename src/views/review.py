@@ -42,9 +42,12 @@ def render_review(data: dict[str, Any]) -> None:
     bm_ids = [qid for qid in prog.get("bm", []) if qid in by_id]
 
     st.title("Ôn lại câu sai & đã đánh dấu")
-    st.caption("Quy tắc: trả lời đúng **2 lần liên tiếp** sẽ tự động gỡ câu khỏi danh sách câu sai.")
+    st.caption(
+        f"Đang có **{len(wrong_ids)}** câu làm sai · **{len(bm_ids)}** câu đã đánh dấu. "
+        "Trả lời đúng **2 lần liên tiếp** sẽ tự động gỡ câu khỏi danh sách câu sai."
+    )
 
-    tab_w, tab_b = st.tabs([f"Câu làm sai ({len(wrong_ids)})", f"Câu đã đánh dấu ({len(bm_ids)})"])
+    tab_w, tab_b = st.tabs(["Câu làm sai", "Câu đã đánh dấu"])
 
     with tab_w:
         if st.session_state.get("rev_wrong_run"):

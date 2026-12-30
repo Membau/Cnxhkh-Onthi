@@ -43,7 +43,8 @@ def _fmt_sync_time(ts: float | None) -> str:
 def _render_sidebar(data: dict[str, Any]) -> str:
     prog = get_prog()
     valid_ids: set[str] = data["_valid_ids"]
-    wrong_n = len(set(prog.get("wrong", [])) | set(prog.get("bm", [])))
+    n_wrong = len([q for q in prog.get("wrong", []) if q in valid_ids])
+    n_bm = len([q for q in prog.get("bm", []) if q in valid_ids])
 
     # Apply programmatic navigation before instantiating st.radio
     pending = st.session_state.get("pending_nav")
@@ -69,10 +70,11 @@ def _render_sidebar(data: dict[str, Any]) -> str:
         selected = st.radio(
             "Điều hướng",
             options=NAV_ITEMS,
-            format_func=lambda item: f"Ôn lại ({wrong_n})" if item == "Ôn lại" and wrong_n else item,
             key="nav_page",
             label_visibility="collapsed",
         )
+        if n_wrong or n_bm:
+            st.caption(f"Cần ôn lại: **{n_wrong}** sai · **{n_bm}** đánh dấu")
 
         st.divider()
         st.markdown("### Hồ sơ & đồng bộ Gist")
