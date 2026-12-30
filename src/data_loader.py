@@ -69,16 +69,12 @@ def parse_data_js(raw: str) -> dict[str, Any]:
 
 
 @st.cache_data(show_spinner=False)
-def load_data(path: str | None = None) -> dict[str, Any]:
-    """Read and cache question bank and theory data (prefers slide-filtered data_slide.json)."""
-    if path is not None:
-        target = Path(path)
-        raw = target.read_text(encoding="utf-8")
-        data = json.loads(raw) if target.suffix.lower() == ".json" else parse_data_js(raw)
-    elif _SLIDE_DATA_PATH.exists():
-        data = json.loads(_SLIDE_DATA_PATH.read_text(encoding="utf-8"))
-    else:
-        data = parse_data_js(_DATA_PATH.read_text(encoding="utf-8"))
+def _load_data_cached(target_str: str, file_sig: tuple[int, int]) -> dict[str, Any]:
+    """Cached reader keyed by resolved file path and (size, mtime_ns)."""
+    del file_sig  # used solely as cache invalidation key
+    target = Path(target_str)
+    raw = target.read_text(encoding="utf-8")
+    data = json.loads(raw) if target.suffix.lower() == ".json" else parse_data_js(raw)
 
     # Precompute quick lookup indexes (copy-safe plain dicts/lists for caching)
     by_id: dict[str, dict[str, Any]] = {}
@@ -88,6 +84,19 @@ def load_data(path: str | None = None) -> dict[str, Any]:
     data["_valid_ids"] = set(by_id.keys())
     data["_ch_map"] = {c["id"]: c for c in data.get("chapters", [])}
     return data
+
+
+def load_data(path: str | None = None) -> dict[str, Any]:
+    """Read and cache question bank and theory data (auto-invalidates when file changes)."""
+    if path is not None:
+        target = Path(path)
+    elif _SLIDE_DATA_PATH.exists():
+        target = _SLIDE_DATA_PATH
+    else:
+        target = _DATA_PATH
+
+    st_stat = target.stat()
+    return _load_data_cached(str(target), (st_stat.st_size, st_stat.st_mtime_ns))
 
 
 def fold_vi(text: str) -> str:
