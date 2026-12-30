@@ -13,12 +13,16 @@ from __future__ import annotations
 import json
 import math
 import re
+import sys
 import unicodedata
 import zipfile
 import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from exam_1714_data import DE_1714_EXAM, DE_1714_QUESTIONS
 
 ROOT = Path(__file__).resolve().parent.parent
 SLIDE_DIR = ROOT / "slide"
@@ -546,6 +550,24 @@ def main() -> None:
                 "status": "Giữ lại",
             }
         )
+
+    # Append verbatim HK253 exam 1714 (40 questions) & insert as first preset exam
+    existing_ids = {q["id"] for q in kept_qs}
+    extra_1714 = [q for q in DE_1714_QUESTIONS if q["id"] not in existing_ids]
+    kept_qs.extend(extra_1714)
+    new_exams.insert(0, DE_1714_EXAM)
+    exam_report.insert(
+        0,
+        {
+            "id": DE_1714_EXAM["id"],
+            "name": DE_1714_EXAM["name"],
+            "before": 0,
+            "after": len(DE_1714_EXAM["ids"]),
+            "time_before": 0,
+            "time_after": DE_1714_EXAM["time"],
+            "status": "Thêm mới từ PDF",
+        },
+    )
 
     # 8. Assemble output JSON
     new_meta = {

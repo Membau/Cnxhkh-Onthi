@@ -19,6 +19,7 @@ TAG_MAP: dict[str, str] = {
     "hk211_7h": "HK211 · 7h",
     "de202": "Đề 202",
     "de02": "Đề 02",
+    "de1714": "Đề 1714 · HK253",
     "nh150": "150 câu",
     "ot215": "215 câu cũ",
     "vd": "Vận dụng",
@@ -30,6 +31,7 @@ TAG_MAP: dict[str, str] = {
 
 SOURCE_OPTIONS: dict[str, str] = {
     "all": "Tất cả nguồn",
+    "de1714": "Đề CK HK253 · Mã đề 1714",
     "lms": "BK-LMS 10/10",
     "hk211_9h": "Đề HK211 · 9h",
     "hk211_7h": "Đề HK211 · 7h",
@@ -126,7 +128,7 @@ def format_tags_html(q: dict[str, Any]) -> str:
             continue
         if tag == "lms":
             cls = "cnxh-badge cnxh-badge-lms"
-        elif tag in ("hk211_9h", "hk211_7h", "de202", "de02"):
+        elif tag in ("hk211_9h", "hk211_7h", "de202", "de02", "de1714"):
             cls = "cnxh-badge cnxh-badge-exam"
         elif tag == "vd":
             cls = "cnxh-badge cnxh-badge-vd"
